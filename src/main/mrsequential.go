@@ -46,6 +46,7 @@ func main() {
 			log.Fatalf("cannot read %v", filename)
 		}
 		file.Close()
+		// kva: [{key:"a",value:"1"},{key:"b",value:"1"},{key:"a",value:"1"}...]
 		kva := mapf(filename, string(content))
 		intermediate = append(intermediate, kva...)
 	}
@@ -55,7 +56,7 @@ func main() {
 	// intermediate data is in one place, intermediate[],
 	// rather than being partitioned into NxM buckets.
 	//
-
+	// kva: [{key:"a",value:"1"},{key:"a",value:"1"},{key:"b",value:"1"}...]
 	sort.Sort(ByKey(intermediate))
 
 	oname := "mr-out-0"
@@ -72,9 +73,11 @@ func main() {
 			j++
 		}
 		values := []string{}
+		// [i,j]的元素都是属于同一个Key
 		for k := i; k < j; k++ {
 			values = append(values, intermediate[k].Value)
 		}
+		// 统计Key相同一类元素的个数
 		output := reducef(intermediate[i].Key, values)
 
 		// this is the correct format for each line of Reduce output.

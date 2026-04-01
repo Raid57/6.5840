@@ -10,10 +10,13 @@ package main
 // Please do not change this file.
 //
 
-import "6.5840/mr"
+import (
+	"fmt"
+
+	"6.5840/mr"
+)
 import "plugin"
 import "os"
-import "fmt"
 import "log"
 
 func main() {
@@ -32,7 +35,7 @@ func main() {
 func loadPlugin(filename string) (func(string, string) []mr.KeyValue, func(string, []string) string) {
 	p, err := plugin.Open(filename)
 	if err != nil {
-		log.Fatalf("cannot load plugin %v", filename)
+		log.Fatalf("cannot load plugin %v,%s", filename, err)
 	}
 	xmapf, err := p.Lookup("Map")
 	if err != nil {

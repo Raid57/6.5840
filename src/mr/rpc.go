@@ -19,5 +19,31 @@ type ExampleReply struct {
 	Y int
 }
 
-// Add your RPC definitions here.
+type JobArgs struct {
+	NeedJob bool
+}
 
+type JobReply struct {
+	Job *Job
+}
+
+// 1. 定义底层类型为 string
+type JobType string
+
+func (j JobType) String() string {
+	return string(j)
+}
+
+const (
+	MAP    JobType = "MAP"
+	REDUCE JobType = "REDUCE"
+)
+
+type Job struct {
+	JobType    JobType
+	InputFile  []string
+	JobId      int
+	ReducerNum int
+}
+
+// Add your RPC definitions here.
